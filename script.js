@@ -866,8 +866,9 @@ void main() {
 
     lbImg.src = full || (source ? source.getAttribute("src") : "");
     lbImg.alt = (source && source.getAttribute("alt")) || (title + " screenshot");
-    lbTitle.textContent = title;
-    lbMeta.textContent = trigger.getAttribute("data-meta") || "";
+    // Caption markup is optional: the viewer works without it.
+    if (lbTitle) lbTitle.textContent = title;
+    if (lbMeta) lbMeta.textContent = trigger.getAttribute("data-meta") || "";
 
     if (lbPrev) lbPrev.disabled = false;
     if (lbNext) lbNext.disabled = false;
